@@ -2120,3 +2120,53 @@ a.vshanuy-gromada__row:focus-visible,
   width: 100%;
   height: auto;
 }
+
+/* ЧекаFest: дві «лупи» внизу сторінки. Ніжки обрізає верхня межа футера. */
+.vshanuy-gromada-page--single .vshanuy-gromada {
+  padding-bottom: 0;
+}
+
+.vshanuy-chekafest-pins {
+  --pin-d: clamp(112px, 15vw, 216px);
+  --pin-w: calc(var(--pin-d) * 81 / 72);
+  height: clamp(280px, 34vw, 480px);
+  margin-top: 96px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.vshanuy-chekafest-pins__pin {
+  position: absolute;
+  left: calc(var(--pin-x) - var(--pin-w) / 2);
+  top: calc(var(--pin-y) - var(--pin-w) * 44 / 81);
+  width: var(--pin-w);
+  height: auto;
+  transform: rotate(var(--pin-r));
+  transform-origin: 50% 11%;
+}
+
+.vshanuy-chekafest-pins__pin--left {
+  --pin-x: 40%;
+  --pin-y: 58%;
+  --pin-r: 50deg;
+}
+
+.vshanuy-chekafest-pins__pin--right {
+  --pin-x: 64%;
+  --pin-y: 30%;
+  --pin-r: -48deg;
+}
+
+@media (max-width: 1023px) {
+  .vshanuy-chekafest-pins {
+    --pin-d: clamp(88px, 22vw, 160px);
+  }
+
+  .vshanuy-chekafest-pins__pin--left {
+    --pin-x: 30%;
+  }
+
+  .vshanuy-chekafest-pins__pin--right {
+    --pin-x: 70%;
+  }
+}
