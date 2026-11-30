@@ -72,6 +72,8 @@
               <figure class="vshanuy-directions-carousel__media">
                 <img
                   src="${image}"
+                  srcset="${image.replace("-1600.webp", "-800.webp")} 800w, ${image} 1600w"
+                  sizes="(min-width: 1024px) 50vw, 90vw"
                   alt=""
                   loading="lazy"
                   decoding="async"

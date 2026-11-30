@@ -266,3 +266,8 @@
 .vshanuy-support-page__intro + .vshanuy-support-page__row {
   margin-top: var(--space-3);
 }
+
+/* Кнопка копіювання — у власному dd (валідний <dl>), сама обгортка не створює блока. */
+.vshanuy-support-page__field .vshanuy-support-page__action {
+  display: contents;
+}

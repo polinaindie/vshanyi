@@ -3,12 +3,18 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <link rel="icon" href="favicon.ico" sizes="48x48"/>
+  <link rel="icon" href="icon-512.png" type="image/png" sizes="512x512"/>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
+  <link rel="manifest" href="site.webmanifest"/>
+  <meta name="theme-color" content="#f7f5ed"/>
   <title>Підтримати — Вшануй</title>
-  <link rel="stylesheet" href="_next/static/css/font-overrides.css?v=20261126dirnav2"/>
+  <meta name="description" content="Підтримайте ГО «Вшануй» онлайн-донатом або банківським переказом. Ваша підтримка допомагає масштабувати Хвилину мовчання та розвивати культуру памʼяті."/>
+  <link rel="stylesheet" href="_next/static/css/font-overrides.css?v=20261130perf"/>
   <link rel="stylesheet" href="_next/static/css/type-roles.css?v=20261103vars"/>
   <link rel="stylesheet" href="_next/static/css/space-roles.css?v=20261103vars"/>
   <link rel="stylesheet" href="_next/static/css/block-button.css?v=20261106arrow"/>
-  <link rel="stylesheet" href="_next/static/css/pidtrymaty.css?v=20261118iban"/>
+  <link rel="stylesheet" href="_next/static/css/pidtrymaty.css?v=20261130a11y"/>
 </head>
 <body class="vshanuy-support-page">
   <header class="sticky"></header>
@@ -22,7 +28,7 @@
     <div class="vshanuy-support-page__row">
       <div class="vshanuy-support-page__cell">
         <figure class="vshanuy-support-page__photo">
-          <img src="_next/static/media/vshanuy-pidtrymaty.jpg" alt="Картонна табличка з цитатою Ірини (Чеки) Цибух «Памʼять формує суспільство» серед вінків і польових квітів" width="1440" height="960" loading="lazy" decoding="async"/>
+          <img src="_next/static/media/vshanuy-pidtrymaty.jpg" srcset="_next/static/media/vshanuy-pidtrymaty-800w.webp 800w, _next/static/media/vshanuy-pidtrymaty.jpg 1440w" sizes="100vw" alt="Картонна табличка з цитатою Ірини (Чеки) Цибух «Памʼять формує суспільство» серед вінків і польових квітів" width="1440" height="960" loading="lazy" decoding="async"/>
         </figure>
       </div>
 
@@ -39,22 +45,22 @@
             <div class="vshanuy-support-page__field">
               <dt>Найменування отримувача</dt>
               <dd>Громадська організація «Вшануй»</dd>
-              <button class="vshanuy-support-page__copy" type="button" aria-label="Скопіювати найменування отримувача"></button>
+              <dd class="vshanuy-support-page__action"><button class="vshanuy-support-page__copy" type="button" aria-label="Скопіювати найменування отримувача"></button></dd>
             </div>
             <div class="vshanuy-support-page__field">
               <dt>ЄДРПОУ</dt>
               <dd>45474897</dd>
-              <button class="vshanuy-support-page__copy" type="button" aria-label="Скопіювати ЄДРПОУ"></button>
+              <dd class="vshanuy-support-page__action"><button class="vshanuy-support-page__copy" type="button" aria-label="Скопіювати ЄДРПОУ"></button></dd>
             </div>
             <div class="vshanuy-support-page__field">
               <dt>IBAN (UAH)</dt>
               <dd data-copy="UA333220010000026004700006167">UA 33 322001 00000 2600 4700 0061 67</dd>
-              <button class="vshanuy-support-page__copy" type="button" aria-label="Скопіювати IBAN"></button>
+              <dd class="vshanuy-support-page__action"><button class="vshanuy-support-page__copy" type="button" aria-label="Скопіювати IBAN"></button></dd>
             </div>
             <div class="vshanuy-support-page__field">
               <dt>Призначення платежу</dt>
               <dd>Благодійна допомога</dd>
-              <button class="vshanuy-support-page__copy" type="button" aria-label="Скопіювати призначення платежу"></button>
+              <dd class="vshanuy-support-page__action"><button class="vshanuy-support-page__copy" type="button" aria-label="Скопіювати призначення платежу"></button></dd>
             </div>
           </dl>
           <p class="vshanuy-visually-hidden" role="status" aria-live="polite" data-copy-status></p>
@@ -74,6 +80,6 @@
   <script src="_next/static/chunks/vshanuy-copy.js?v=20261118iban"></script>
   <script src="_next/static/chunks/vshanuy-smooth-scroll.js?v=20261023a"></script>
   <script src="_next/static/chunks/vshanuy-menu.js?v=20261130order"></script>
-  <script src="_next/static/chunks/vshanuy-footer.js?v=20261130order"></script>
+  <script src="_next/static/chunks/vshanuy-footer.js?v=20261130root"></script>
 </body>
 </html>

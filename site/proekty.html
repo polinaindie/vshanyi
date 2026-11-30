@@ -3,8 +3,14 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <link rel="icon" href="favicon.ico" sizes="48x48"/>
+  <link rel="icon" href="icon-512.png" type="image/png" sizes="512x512"/>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
+  <link rel="manifest" href="site.webmanifest"/>
+  <meta name="theme-color" content="#f7f5ed"/>
   <title>Проєкти — Вшануй</title>
-  <link rel="stylesheet" href="_next/static/css/font-overrides.css?v=20261126dirnav2"/>
+  <meta name="description" content="Проєкти ГО «Вшануй»: Хвилина мовчання, Прощання з прапором, Тризна, Вінкування та інші практики памʼяті для громад, бізнесу й держави."/>
+  <link rel="stylesheet" href="_next/static/css/font-overrides.css?v=20261130perf"/>
   <link rel="stylesheet" href="_next/static/css/type-roles.css?v=20261103vars"/>
   <link rel="stylesheet" href="_next/static/css/space-roles.css?v=20261103vars"/>
   <link rel="stylesheet" href="_next/static/css/block-button.css?v=20261106arrow"/>
@@ -19,11 +25,11 @@
     <header class="vshanuy-materials-page__intro">
       <h1 class="vshanuy-materials-page__title vshanuy-type-title" id="vshanuy-projects-title">Проєкти</h1>
       <ul class="vshanuy-materials-page__filters" aria-label="Напрям">
-          <li><button type="button" data-project-filter="all" aria-pressed="true">Усі <span data-count>8</span></button></li>
+          <li><button type="button" data-project-filter="all" aria-pressed="true">Усі <span data-count>7</span></button></li>
           <li><button type="button" data-project-filter="gromada" aria-pressed="false">Громади <span data-count>3</span></button></li>
           <li><button type="button" data-project-filter="biznes" aria-pressed="false">Бізнес <span data-count>1</span></button></li>
           <li><button type="button" data-project-filter="derzhava" aria-pressed="false">Держава <span data-count>2</span></button></li>
-          <li><button type="button" data-project-filter="suspilstvo" aria-pressed="false">Суспільство <span data-count>4</span></button></li>
+          <li><button type="button" data-project-filter="suspilstvo" aria-pressed="false">Суспільство <span data-count>3</span></button></li>
           <li><button type="button" data-project-filter="osvita" aria-pressed="false">Освіта <span data-count>1</span></button></li>
           <li><button type="button" data-project-filter="mystetstvo" aria-pressed="false">Мистецтво <span data-count>1</span></button></li>
       </ul>
@@ -33,7 +39,7 @@
       <ul class="vshanuy-projects-page__list" data-projects>
         <li class="vshanuy-projects-page__item" data-directions="gromada biznes derzhava osvita">
           <a class="vshanuy-project-slider__card" href="napryamky/hvylyna-movchannya.html">
-            <span class="vshanuy-project-slider__media"><img src="_next/static/media/vshanuy-proekt-hvylyna-movchannya-1600.webp" alt="" width="1600" height="1067" decoding="async"/></span>
+            <span class="vshanuy-project-slider__media"><img src="_next/static/media/vshanuy-proekt-hvylyna-movchannya-1600.webp" srcset="_next/static/media/vshanuy-proekt-hvylyna-movchannya-1600-800w.webp 800w, _next/static/media/vshanuy-proekt-hvylyna-movchannya-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="1067" decoding="async"/></span>
             <div class="vshanuy-project-slider__meta">
               <div class="vshanuy-project-slider__text">
                 <h2 class="vshanuy-project-slider__name">Хвилина мовчання</h2>
@@ -55,7 +61,7 @@
         </li>
         <li class="vshanuy-projects-page__item" data-directions="gromada">
           <a class="vshanuy-project-slider__card" href="napryamky/tryzna.html">
-            <span class="vshanuy-project-slider__media"><img src="_next/static/media/vshanuy-proekt-tryzna-1600.webp" alt="" width="1600" height="1067" loading="lazy" decoding="async"/></span>
+            <span class="vshanuy-project-slider__media"><img src="_next/static/media/vshanuy-proekt-tryzna-1600.webp" srcset="_next/static/media/vshanuy-proekt-tryzna-1600-800w.webp 800w, _next/static/media/vshanuy-proekt-tryzna-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="1067" loading="lazy" decoding="async"/></span>
             <div class="vshanuy-project-slider__meta">
               <div class="vshanuy-project-slider__text">
                 <h2 class="vshanuy-project-slider__name">Тризна</h2>
@@ -66,7 +72,7 @@
         </li>
         <li class="vshanuy-projects-page__item" data-directions="suspilstvo">
           <a class="vshanuy-project-slider__card" href="napryamky/pomizh-nas.html">
-            <span class="vshanuy-project-slider__media"><img src="_next/static/media/vshanuy-proekt-pomizh-nas-1600.webp" alt="" width="1600" height="1067" loading="lazy" decoding="async"/></span>
+            <span class="vshanuy-project-slider__media"><img src="_next/static/media/vshanuy-proekt-pomizh-nas-1600.webp" srcset="_next/static/media/vshanuy-proekt-pomizh-nas-1600-800w.webp 800w, _next/static/media/vshanuy-proekt-pomizh-nas-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="1067" loading="lazy" decoding="async"/></span>
             <div class="vshanuy-project-slider__meta">
               <div class="vshanuy-project-slider__text">
                 <h2 class="vshanuy-project-slider__name">Поміж нас</h2>
@@ -77,7 +83,7 @@
         </li>
         <li class="vshanuy-projects-page__item" data-directions="suspilstvo">
           <a class="vshanuy-project-slider__card" href="napryamky/dzerkalo-pamyati.html">
-            <span class="vshanuy-project-slider__media"><img src="_next/static/media/vshanuy-proekt-dzerkalo-pamyati-1600.webp" alt="" width="1600" height="1067" loading="lazy" decoding="async"/></span>
+            <span class="vshanuy-project-slider__media"><img src="_next/static/media/vshanuy-proekt-dzerkalo-pamyati-1600.webp" srcset="_next/static/media/vshanuy-proekt-dzerkalo-pamyati-1600-800w.webp 800w, _next/static/media/vshanuy-proekt-dzerkalo-pamyati-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="1067" loading="lazy" decoding="async"/></span>
             <div class="vshanuy-project-slider__meta">
               <div class="vshanuy-project-slider__text">
                 <h2 class="vshanuy-project-slider__name">Дзеркало памʼяті</h2>
@@ -88,7 +94,7 @@
         </li>
         <li class="vshanuy-projects-page__item" data-directions="suspilstvo">
           <a class="vshanuy-project-slider__card" href="napryamky/vinkuvannya.html">
-            <span class="vshanuy-project-slider__media"><img src="_next/static/media/vshanuy-proekt-vinkuvannya-1600.webp" alt="" width="1600" height="1067" loading="lazy" decoding="async"/></span>
+            <span class="vshanuy-project-slider__media"><img src="_next/static/media/vshanuy-proekt-vinkuvannya-1600.webp" srcset="_next/static/media/vshanuy-proekt-vinkuvannya-1600-800w.webp 800w, _next/static/media/vshanuy-proekt-vinkuvannya-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="1067" loading="lazy" decoding="async"/></span>
             <div class="vshanuy-project-slider__meta">
               <div class="vshanuy-project-slider__text">
                 <h2 class="vshanuy-project-slider__name">Вінкування</h2>
@@ -99,7 +105,7 @@
         </li>
         <li class="vshanuy-projects-page__item" data-directions="mystetstvo">
           <a class="vshanuy-project-slider__card" href="napryamky/tse-mozhe-buty-tysha.html">
-            <span class="vshanuy-project-slider__media"><img src="_next/static/media/vshanuy-proekt-tse-mozhe-buty-tysha-1600.webp" alt="" width="1600" height="1067" loading="lazy" decoding="async"/></span>
+            <span class="vshanuy-project-slider__media"><img src="_next/static/media/vshanuy-proekt-tse-mozhe-buty-tysha-1600.webp" srcset="_next/static/media/vshanuy-proekt-tse-mozhe-buty-tysha-1600-800w.webp 800w, _next/static/media/vshanuy-proekt-tse-mozhe-buty-tysha-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="1067" loading="lazy" decoding="async"/></span>
             <div class="vshanuy-project-slider__meta">
               <div class="vshanuy-project-slider__text">
                 <h2 class="vshanuy-project-slider__name">Виставка «Це може бути тиша»</h2>
@@ -117,7 +123,7 @@
 
   <script src="_next/static/chunks/vshanuy-smooth-scroll.js?v=20261023a"></script>
   <script src="_next/static/chunks/vshanuy-menu.js?v=20261130order"></script>
-  <script src="_next/static/chunks/vshanuy-footer.js?v=20261130order"></script>
+  <script src="_next/static/chunks/vshanuy-footer.js?v=20261130root"></script>
   <script src="_next/static/chunks/vshanuy-project-filters.js?v=20261027a"></script>
 </body>
 </html>
