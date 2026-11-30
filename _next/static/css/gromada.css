@@ -2052,3 +2052,60 @@ a.vshanuy-gromada__row:focus-visible,
     top: 0;
   }
 }
+
+/* Одноколонна сторінка (ЧекаFest): заголовок, лід, фото й текст — у колонках 2–3.
+   Краї, 25% і 75% ідуть від хедера до футера. 50% немає — сіла б на текст і фото. */
+@media (min-width: 1024px) {
+  .vshanuy-gromada-page--single .vshanuy-gromada::before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    bottom: 0;
+    left: 8px;
+    right: 8px;
+    width: auto;
+    height: auto;
+    margin: 0;
+    transform: none;
+    background-color: transparent;
+    pointer-events: none;
+    background-image:
+      linear-gradient(var(--vshanuy-page-grid-line), var(--vshanuy-page-grid-line)),
+      linear-gradient(var(--vshanuy-page-grid-line), var(--vshanuy-page-grid-line)),
+      linear-gradient(var(--vshanuy-page-grid-line), var(--vshanuy-page-grid-line)),
+      linear-gradient(var(--vshanuy-page-grid-line), var(--vshanuy-page-grid-line));
+    background-size: 1px 100%, 1px 100%, 1px 100%, 1px 100%;
+    background-position:
+      0 0,
+      calc(25% - 0.5px) 0,
+      calc(75% - 0.5px) 0,
+      100% 0;
+    background-repeat: no-repeat;
+  }
+
+  .vshanuy-gromada-page--single .vshanuy-gromada__title,
+  .vshanuy-gromada-page--single .vshanuy-gromada__lead {
+    grid-column: 2 / 4;
+  }
+
+  .vshanuy-gromada-page--single .vshanuy-gromada__band {
+    margin: 64px 25% 0;
+  }
+
+  .vshanuy-gromada-page--single .vshanuy-gromada__band::after,
+  .vshanuy-gromada-page--single :is(#spilnota, .vshanuy-gromada__part--centre)::before,
+  .vshanuy-gromada-page--single :is(#spilnota, .vshanuy-gromada__part--centre)::after {
+    content: none;
+  }
+
+  .vshanuy-gromada-page--single .vshanuy-gromada__band img {
+    aspect-ratio: 3 / 2;
+  }
+
+  .vshanuy-gromada-page--single :is(#spilnota, .vshanuy-gromada__part--centre) {
+    margin-top: 64px;
+    padding-top: 0;
+    background: none;
+  }
+}
