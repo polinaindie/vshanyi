@@ -2169,3 +2169,29 @@ a.vshanuy-gromada__row:focus-visible,
     --pin-d: clamp(44px, 11vw, 80px);
   }
 }
+
+/* 404: кнопка й посилання в один ряд. */
+.vshanuy-not-found__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+}
+
+.vshanuy-not-found .vshanuy-gromada {
+  padding-bottom: 120px;
+}
+
+.vshanuy-not-found .vshanuy-gromada__body {
+  margin-top: 0;
+}
+
+.vshanuy-not-found :is(#spilnota, .vshanuy-gromada__part--centre) {
+  margin-top: 48px;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.vshanuy-not-found :is(#spilnota, .vshanuy-gromada__part--centre)::after {
+  content: none;
+}

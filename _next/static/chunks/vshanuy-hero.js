@@ -1,6 +1,6 @@
 (() => {
   const sourceHash = "cc3e29644da1a1a694d53d5c146a8af40acb68d9";
-  const localSource = "_next/static/media/vshanuy-hero.png";
+  const localSource = "_next/static/media/vshanuy-hero.webp";
   const alt =
     "Військові та містяни під час хвилини мовчання на міській вулиці";
 

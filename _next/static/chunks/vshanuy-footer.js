@@ -1,5 +1,6 @@
 (() => {
   const rootPrefix = (() => {
+    if (typeof window.__VSHANUY_SITE_ROOT__ === "string") return window.__VSHANUY_SITE_ROOT__;
     const src = document.currentScript?.src;
     if (!src) return "";
     const root = new URL("../../../", src).pathname;

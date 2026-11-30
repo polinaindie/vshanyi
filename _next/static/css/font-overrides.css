@@ -934,7 +934,7 @@ section[data-block-type="blockSelectedProjects"] .vshanuy-gallery-controls > div
 /* BEGIN project-teasers-sync (ui/scripts/sync-home-project-teasers.mjs) */
 /* 01 — Хвилина мовчання */
 section[data-block-type="blockSelectedProjects"] a.group\/link[href*="hvylyna-movchannya"] .absolute.inset-0 {
-  background: center / cover no-repeat url("../media/vshanuy-proekt-hvylyna-movchannya-1600.webp");
+  background: center / cover no-repeat url("../media/vshanuy-proekt-hvylyna-movchannya-800.webp");
 }
 section[data-block-type="blockSelectedProjects"] a.group\/link[href*="hvylyna-movchannya"] img {
   opacity: 0;
@@ -945,7 +945,7 @@ section[data-block-type="blockSelectedProjects"] a.group\/link[href*="hvylyna-mo
 
 /* 02 — ЧЕКАFEST */
 section[data-block-type="blockSelectedProjects"] a.group\/link[href*="chekafest"] .absolute.inset-0 {
-  background: center / cover no-repeat url("../media/vshanuy-proekt-chekafest-1600.webp");
+  background: center / cover no-repeat url("../media/vshanuy-proekt-chekafest-800.webp");
 }
 section[data-block-type="blockSelectedProjects"] a.group\/link[href*="chekafest"] img {
   opacity: 0;
@@ -956,7 +956,7 @@ section[data-block-type="blockSelectedProjects"] a.group\/link[href*="chekafest"
 
 /* 03 — Прощання з прапором */
 section[data-block-type="blockSelectedProjects"] a.group\/link[href*="proshchannya-z-praporom"] .absolute.inset-0 {
-  background: center / cover no-repeat url("../media/vshanuy-proekt-proshchannya-z-praporom-1600.webp");
+  background: center / cover no-repeat url("../media/vshanuy-proekt-proshchannya-z-praporom-800.webp");
 }
 section[data-block-type="blockSelectedProjects"] a.group\/link[href*="proshchannya-z-praporom"] img {
   opacity: 0;
@@ -967,7 +967,7 @@ section[data-block-type="blockSelectedProjects"] a.group\/link[href*="proshchann
 
 /* 04 — Тризна */
 section[data-block-type="blockSelectedProjects"] a.group\/link[href*="tryzna"] .absolute.inset-0 {
-  background: center / cover no-repeat url("../media/vshanuy-proekt-tryzna-1600.webp");
+  background: center / cover no-repeat url("../media/vshanuy-proekt-tryzna-800.webp");
 }
 section[data-block-type="blockSelectedProjects"] a.group\/link[href*="tryzna"] img {
   opacity: 0;
@@ -978,7 +978,7 @@ section[data-block-type="blockSelectedProjects"] a.group\/link[href*="tryzna"] h
 
 /* 05 — Поміж нас */
 section[data-block-type="blockSelectedProjects"] a.group\/link[href*="pomizh-nas"] .absolute.inset-0 {
-  background: center / cover no-repeat url("../media/vshanuy-proekt-pomizh-nas-1600.webp");
+  background: center / cover no-repeat url("../media/vshanuy-proekt-pomizh-nas-800.webp");
 }
 section[data-block-type="blockSelectedProjects"] a.group\/link[href*="pomizh-nas"] img {
   opacity: 0;
@@ -989,7 +989,7 @@ section[data-block-type="blockSelectedProjects"] a.group\/link[href*="pomizh-nas
 
 /* 06 — Дзеркало памʼяті */
 section[data-block-type="blockSelectedProjects"] a.group\/link[href*="dzerkalo-pamyati"] .absolute.inset-0 {
-  background: center / cover no-repeat url("../media/vshanuy-proekt-dzerkalo-pamyati-1600.webp");
+  background: center / cover no-repeat url("../media/vshanuy-proekt-dzerkalo-pamyati-800.webp");
 }
 section[data-block-type="blockSelectedProjects"] a.group\/link[href*="dzerkalo-pamyati"] img {
   opacity: 0;
@@ -1000,7 +1000,7 @@ section[data-block-type="blockSelectedProjects"] a.group\/link[href*="dzerkalo-p
 
 /* 07 — Вінкування */
 section[data-block-type="blockSelectedProjects"] a.group\/link[href*="vinkuvannya"] .absolute.inset-0 {
-  background: center / cover no-repeat url("../media/vshanuy-proekt-vinkuvannya-1600.webp");
+  background: center / cover no-repeat url("../media/vshanuy-proekt-vinkuvannya-800.webp");
 }
 section[data-block-type="blockSelectedProjects"] a.group\/link[href*="vinkuvannya"] img {
   opacity: 0;
@@ -1011,7 +1011,7 @@ section[data-block-type="blockSelectedProjects"] a.group\/link[href*="vinkuvanny
 
 /* 08 — Це може бути тиша */
 section[data-block-type="blockSelectedProjects"] a.group\/link[href*="tse-mozhe-buty-tysha"] .absolute.inset-0 {
-  background: center / cover no-repeat url("../media/vshanuy-proekt-tse-mozhe-buty-tysha-1600.webp");
+  background: center / cover no-repeat url("../media/vshanuy-proekt-tse-mozhe-buty-tysha-800.webp");
 }
 section[data-block-type="blockSelectedProjects"] a.group\/link[href*="tse-mozhe-buty-tysha"] img {
   opacity: 0;
@@ -1023,7 +1023,7 @@ section[data-block-type="blockSelectedProjects"] a.group\/link[href*="tse-mozhe-
 
 section[data-block-type="blockBanner"] .overflow-hidden.absolute.inset-0.z-behind {
   z-index: 1;
-  background-image: url("../media/vshanuy-banner.jpg");
+  background-image: url("../media/vshanuy-banner-1600w.webp");
   background-position: center calc(50% + var(--banner-parallax-y, 0px));
   background-repeat: no-repeat;
   background-size: auto calc(100% + 120px);
@@ -4934,5 +4934,11 @@ a:is(
     flex-direction: row;
     align-items: center;
     gap: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  section[data-block-type="blockBanner"] .overflow-hidden.absolute.inset-0.z-behind {
+    background-image: url("../media/vshanuy-banner.webp");
   }
 }
