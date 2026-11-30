@@ -2109,3 +2109,14 @@ a.vshanuy-gromada__row:focus-visible,
     background: none;
   }
 }
+
+/* Заголовок-лого: текст для SEO і скрінрідерів — в alt. */
+.vshanuy-gromada__title--logo {
+  line-height: 0;
+}
+
+.vshanuy-gromada__title--logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
