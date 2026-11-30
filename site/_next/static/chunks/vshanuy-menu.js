@@ -5,6 +5,7 @@
     "Проєкти",
     "Гайди",
     "Публікації",
+    "ЧекаFest",
   ];
   const joinLinks = ["Підтримати", "Купити мерч", "Співпраця", "Партнери"];
 
@@ -59,6 +60,7 @@
     if (key === "Публікації" || key === "Матеріали") {
       return `${siteRoot}materialy.html`;
     }
+    if (key === "ЧекаFest") return `${siteRoot}napryamky/chekafest.html`;
     if (key === "Співпраця") return `${siteRoot}spivpratsya.html`;
     if (key === "Підтримати") return supportPageHref;
     if (key === "Купити мерч" || key === "Мерч") return `${siteRoot}merch.html`;
