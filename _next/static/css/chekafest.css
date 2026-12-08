@@ -2,7 +2,7 @@
    Silence map (desktop ≥1024, колонки К1–К4 між рейками 8px):
    - перший екран: 25/75 від хедера крізь лого, лід і фото (К2–К3); крайні рейки — main::before/after.
    - фото 1 у К2–К3: від його нижнього краю 25/50/75 ідуть крізь повітря до верхньої H «Про Ірину».
-   - 01: 25/50/75 + повітря до H «02».
+   - «Про Ірину» (К2–К3, дві клітинки в ряд): 25/50/75 + повітря до H «Цифри».
    - 02: 25/50 (75 перетинає суму); H між роками; під 2026 — повітря.
    - 03: 25 через усю секцію й повітря до H «04»;
      освітній блок: 75 від H секції крізь повітря до H музичного блока;
@@ -267,15 +267,29 @@
   }
 }
 
-/* Про Ірину */
+/* Про Ірину: у К2–К3 — два абзаци, з нового рядка третій абзац і фото. */
 
 @media (max-width: 1023px) {
-  .vshanuy-chekafest__section--about .vshanuy-chekafest__row {
+  .vshanuy-chekafest__row--about {
     row-gap: 16px;
   }
 
-  .vshanuy-chekafest__section--about .vshanuy-chekafest__row > :first-child {
-    margin-bottom: 16px;
+  .vshanuy-chekafest__row--about .vshanuy-chekafest__cell--photo {
+    margin-top: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .vshanuy-chekafest__row--about {
+    row-gap: 48px;
+  }
+
+  .vshanuy-chekafest__row--about > :nth-child(odd) {
+    grid-column: 2;
+  }
+
+  .vshanuy-chekafest__row--about > :nth-child(even) {
+    grid-column: 3;
   }
 }
 
