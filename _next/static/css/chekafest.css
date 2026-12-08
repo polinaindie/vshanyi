@@ -5,9 +5,9 @@
    - «Про Ірину» (К2–К3, дві клітинки в ряд): 25/50/75 + повітря до H «Цифри».
    - 02: 25/50 (75 перетинає суму); H між роками; під 2026 — повітря.
    - 03: 25 через усю секцію й повітря до H «04»;
-     освітній блок: 75 від H секції крізь повітря до H музичного блока;
+     освітній блок: 75 від H секції крізь лупи до H музичного блока (вона ж обрізає ніжки);
      музичний блок: 75 від його H крізь повітря до H «Ватра».
-   - 04: 25/75 від верхньої H до футера — крізь фото 5 (під ним) і лупи.
+   - 04: 25/75 від верхньої H до футера — крізь фото 5 (під ним) і повітря.
    Mobile: крайні рейки, верхні H і 50% лише під фото 1. */
 
 .vshanuy-chekafest {
@@ -182,7 +182,13 @@
 }
 
 .vshanuy-chekafest__section--fire {
-  padding-bottom: 0;
+  padding-bottom: 96px;
+}
+
+@media (min-width: 1024px) {
+  .vshanuy-chekafest__section--fire {
+    padding-bottom: 120px;
+  }
 }
 
 .vshanuy-chekafest__row {
@@ -249,11 +255,13 @@
     background: linear-gradient(var(--fest-line), var(--fest-line)) calc(75% - 0.5px) 0 / 1px 100% no-repeat;
   }
 
-  .vshanuy-chekafest__block--edu .vshanuy-chekafest__row--lead::after {
-    bottom: -120px;
-    background-image: linear-gradient(var(--fest-line), var(--fest-line));
-    background-size: 1px 100%;
-    background-position: calc(75% - 0.5px) 0;
+  .vshanuy-chekafest__block--edu::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(var(--fest-line), var(--fest-line)) calc(75% - 0.5px) 0 / 1px 100% no-repeat;
   }
 
   .vshanuy-chekafest__section--fire::after {
@@ -477,6 +485,21 @@
 
   .vshanuy-chekafest__block--edu .vshanuy-chekafest__cell--photo {
     grid-column: 4;
+  }
+}
+
+/* Лупи внизу освітнього блока: ніжки обрізають 25% / 75% і верхня H музичного блока. */
+.vshanuy-chekafest__block--edu .vshanuy-chekafest-pins {
+  margin-top: 64px;
+}
+
+.vshanuy-chekafest__block--edu + .vshanuy-chekafest__block--music {
+  margin-top: 0;
+}
+
+@media (min-width: 1024px) {
+  .vshanuy-chekafest__block--edu .vshanuy-chekafest-pins {
+    margin-top: 96px;
   }
 }
 
