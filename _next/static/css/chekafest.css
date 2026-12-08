@@ -463,21 +463,13 @@
 
 /* 04 — Ватра */
 
-.vshanuy-chekafest__fire-text {
-  font-family: var(--font-display, "Piazzolla", Georgia, serif);
-  font-size: clamp(20px, 16px + 0.85vw, 28px);
-  font-weight: 300;
-  line-height: 1.4;
-  text-wrap: pretty;
-}
-
 .vshanuy-chekafest__photo--bleed {
   margin-top: 64px;
 }
 
 @media (min-width: 1024px) {
-  .vshanuy-chekafest__section--fire .vshanuy-chekafest__row {
-    align-items: start;
+  .vshanuy-chekafest__cell--centre {
+    grid-column: 2 / 4;
   }
 
   .vshanuy-chekafest__photo--bleed {
