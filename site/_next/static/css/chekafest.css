@@ -269,10 +269,6 @@
 
 /* Про Ірину */
 
-.vshanuy-chekafest__accent {
-  font-weight: 500;
-}
-
 @media (max-width: 1023px) {
   .vshanuy-chekafest__section--about .vshanuy-chekafest__row {
     row-gap: 16px;
