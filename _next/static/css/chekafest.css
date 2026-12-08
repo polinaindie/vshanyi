@@ -4,9 +4,9 @@
    - фото 1 у К2–К3: від його нижнього краю 25/50/75 ідуть крізь повітря до верхньої H «Про Ірину».
    - 01: 25/50/75 + повітря до H «02».
    - 02: 25/50 (75 перетинає суму); H між роками; під 2026 — повітря.
-   - 03: 25 через усю секцію й повітря до H «04»; 75 — лише в рядках опису;
-     рядок лайнапу освітнього блока (К2–К4) без 50/75; у повітрі між блоками — лише 25;
-     музичний блок (лайнап у К2–К3): 75 від його H крізь повітря до H «Ватра».
+   - 03: 25 через усю секцію й повітря до H «04»;
+     освітній блок: 75 від H секції крізь повітря до H музичного блока;
+     музичний блок: 75 від його H крізь повітря до H «Ватра».
    - 04: 25/75 від верхньої H до футера — крізь фото 5 (під ним) і лупи.
    Mobile: крайні рейки, верхні H і 50% лише під фото 1. */
 
@@ -48,8 +48,7 @@
 /* Лінії: H — ::before на всю ширину екрана; V — ::after фоном за позиціями колонок. */
 .vshanuy-chekafest__section::before,
 .vshanuy-chekafest__year + .vshanuy-chekafest__year::before,
-.vshanuy-chekafest__block--music::before,
-.vshanuy-chekafest__row--lineup::before {
+.vshanuy-chekafest__block--music::before {
   content: "";
   position: absolute;
   z-index: 0;
@@ -251,6 +250,7 @@
   }
 
   .vshanuy-chekafest__block--edu .vshanuy-chekafest__row--lead::after {
+    bottom: -120px;
     background-image: linear-gradient(var(--fest-line), var(--fest-line));
     background-size: 1px 100%;
     background-position: calc(75% - 0.5px) 0;
@@ -385,7 +385,7 @@
   }
 }
 
-/* 03 — Програма */
+/* 03 — Програма та напрями */
 
 .vshanuy-chekafest__block--music {
   margin-top: 64px;
@@ -395,10 +395,6 @@
   .vshanuy-chekafest__block--music .vshanuy-chekafest__cell--photo {
     order: 1;
   }
-}
-
-.vshanuy-chekafest__row--lead {
-  padding-bottom: 48px;
 }
 
 .vshanuy-chekafest__block-title {
@@ -413,12 +409,8 @@
   margin-top: 32px;
 }
 
-.vshanuy-chekafest__row--lineup {
-  row-gap: 16px;
-}
-
 .vshanuy-chekafest__lineup-label {
-  margin-bottom: 24px;
+  margin-top: 32px;
   font-family: "Fixel", system-ui, sans-serif;
   font-size: var(--vshanuy-caption-size);
   line-height: 1.2;
@@ -426,27 +418,7 @@
   color: var(--ink);
 }
 
-.vshanuy-chekafest__lineup ul {
-  padding: 0;
-  list-style: none;
-  font-family: var(--font-display, "Piazzolla", Georgia, serif);
-  font-size: var(--vshanuy-h2-size);
-  font-weight: 300;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  text-wrap: pretty;
-}
-
-.vshanuy-chekafest__lineup li {
-  display: inline;
-}
-
-.vshanuy-chekafest__lineup li:not(:last-child)::after {
-  content: "\00a0· " / "";
-  color: var(--graphite);
-}
-
-.vshanuy-chekafest__lineup--compact {
+.vshanuy-chekafest__lineup {
   margin-top: 32px;
   padding: 0;
   list-style: none;
@@ -457,17 +429,17 @@
   text-wrap: pretty;
 }
 
-.vshanuy-chekafest__lineup--compact li {
+.vshanuy-chekafest__lineup-label + .vshanuy-chekafest__lineup {
+  margin-top: 16px;
+}
+
+.vshanuy-chekafest__lineup li {
   display: inline;
 }
 
-.vshanuy-chekafest__lineup--compact li:not(:last-child)::after {
+.vshanuy-chekafest__lineup li:not(:last-child)::after {
   content: "\00a0· " / "";
   color: var(--graphite);
-}
-
-.vshanuy-chekafest__block--music .vshanuy-chekafest__row--lead {
-  padding-bottom: 0;
 }
 
 .vshanuy-chekafest__lineup-tail {
@@ -480,20 +452,12 @@
     margin-top: 120px;
   }
 
-  .vshanuy-chekafest__row--lead {
-    padding-bottom: 64px;
-  }
-
   .vshanuy-chekafest__block--edu .vshanuy-chekafest__cell--wide {
     grid-column: 2 / 4;
   }
 
   .vshanuy-chekafest__block--edu .vshanuy-chekafest__cell--photo {
     grid-column: 4;
-  }
-
-  .vshanuy-chekafest__lineup {
-    grid-column: 2 / 5;
   }
 }
 
