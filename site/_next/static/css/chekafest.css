@@ -588,3 +588,26 @@
 .vshanuy-chekafest__photo--osvita img {
   object-position: 54% 50%;
 }
+
+/* Варіант chekafest-2: хакі-тло й рожевий текст під айдентику фестивалю. Меню й футер — без змін. */
+.vshanuy-gromada-page--fest-dark {
+  --fest-khaki: #424924;
+  --fest-pink: #e53990;
+}
+
+.vshanuy-gromada-page--fest-dark .vshanuy-chekafest {
+  --vshanuy-page-grid-line: color-mix(in srgb, var(--fest-pink) 32%, transparent);
+  --fest-line: var(--vshanuy-page-grid-line);
+
+  background: var(--fest-khaki);
+  color: var(--fest-pink);
+}
+
+.vshanuy-gromada-page--fest-dark .vshanuy-chekafest *,
+.vshanuy-gromada-page--fest-dark .vshanuy-chekafest__lineup li::after {
+  color: var(--fest-pink);
+}
+
+.vshanuy-gromada-page--fest-dark .vshanuy-chekafest a:focus-visible {
+  outline-color: var(--fest-pink);
+}
