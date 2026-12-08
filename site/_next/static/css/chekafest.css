@@ -1,11 +1,12 @@
 /* ЧекаFest — афіша фестивалю всередині архіву.
    Silence map (desktop ≥1024, колонки К1–К4 між рейками 8px):
    - інтро без внутрішніх ліній; крайні рейки — main::before/after.
-   - фото 1: під ним (структурно) 25/50/75, що йдуть крізь повітря до верхньої H «01».
+   - фото 1 у К2–К3: від його нижнього краю 25/50/75 ідуть крізь повітря до верхньої H «Про Ірину».
    - 01: 25/50/75 + повітря до H «02».
    - 02: 25/50 (75 перетинає суму); H між роками; під 2026 — повітря.
    - 03: 25 через усю секцію й повітря до H «04»; 75 — лише в рядках опису;
-     рядки лайнапу (К2–К4) без 50/75; у повітрі між блоками — лише 25.
+     рядок лайнапу освітнього блока (К2–К4) без 50/75; у повітрі між блоками — лише 25;
+     музичний блок (лайнап у К2–К3): 75 від його H крізь повітря до H «Ватра».
    - 04: 25/75 від верхньої H до футера — крізь фото 5 (під ним) і лупи.
    Mobile: крайні рейки, верхні H і 50% лише під фото 1. */
 
@@ -89,35 +90,6 @@
   color: var(--graphite);
 }
 
-.vshanuy-chekafest__years {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 24px;
-  font-family: "Fixel", system-ui, sans-serif;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: 0.12em;
-  color: var(--graphite);
-}
-
-.vshanuy-chekafest__years a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 24px;
-  color: var(--ink);
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-underline-offset: 0.25em;
-  transition: text-decoration-color 250ms ease-out;
-}
-
-.vshanuy-chekafest__years a:hover,
-.vshanuy-chekafest__years a:focus-visible {
-  text-decoration-color: currentColor;
-}
-
 @media (min-width: 1024px) {
   .vshanuy-chekafest__intro {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -128,26 +100,17 @@
     padding-inline: var(--fest-cell-x);
   }
 
-  .vshanuy-chekafest__title {
-    grid-column: 1 / 4;
-    grid-row: 1;
-  }
-
-  .vshanuy-chekafest__years {
-    grid-column: 4;
-    grid-row: 1;
-    align-self: end;
-    margin-top: 0;
+  .vshanuy-chekafest__title,
+  .vshanuy-chekafest__lead {
+    grid-column: 2 / 4;
   }
 
   .vshanuy-chekafest__lead {
-    grid-column: 3 / 5;
-    grid-row: 2;
     margin-top: 48px;
   }
 }
 
-/* Фото 1 — на всю ширину між рейками; лінії структурно під ним. */
+/* Фото 1 — на mobile на всю ширину, на desktop у К2–К3. Лінії починаються від його нижнього краю. */
 
 .vshanuy-chekafest__band {
   margin-top: 64px;
@@ -166,8 +129,8 @@
 
 .vshanuy-chekafest__band::after {
   background-image: linear-gradient(var(--fest-line), var(--fest-line));
-  background-size: 1px 100%;
-  background-position: calc(50% - 0.5px) 0;
+  background-size: 1px var(--fest-air);
+  background-position: calc(50% - 0.5px) 100%;
 }
 
 @media (min-width: 1024px) {
@@ -176,7 +139,9 @@
   }
 
   .vshanuy-chekafest__band img {
-    aspect-ratio: 16 / 9;
+    width: 50%;
+    margin-inline: auto;
+    aspect-ratio: 3 / 2;
   }
 
   .vshanuy-chekafest__band::after {
@@ -184,11 +149,11 @@
       linear-gradient(var(--fest-line), var(--fest-line)),
       linear-gradient(var(--fest-line), var(--fest-line)),
       linear-gradient(var(--fest-line), var(--fest-line));
-    background-size: 1px 100%, 1px 100%, 1px 100%;
+    background-size: 1px var(--fest-air), 1px var(--fest-air), 1px var(--fest-air);
     background-position:
-      calc(25% - 0.5px) 0,
-      calc(50% - 0.5px) 0,
-      calc(75% - 0.5px) 0;
+      calc(25% - 0.5px) 100%,
+      calc(50% - 0.5px) 100%,
+      calc(75% - 0.5px) 100%;
   }
 }
 
@@ -257,7 +222,16 @@
     background-position: calc(25% - 0.5px) 0;
   }
 
-  .vshanuy-chekafest__row--lead::after {
+  .vshanuy-chekafest__block--music::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 0 0 calc(-1 * var(--fest-air));
+    pointer-events: none;
+    background: linear-gradient(var(--fest-line), var(--fest-line)) calc(75% - 0.5px) 0 / 1px 100% no-repeat;
+  }
+
+  .vshanuy-chekafest__block--edu .vshanuy-chekafest__row--lead::after {
     background-image: linear-gradient(var(--fest-line), var(--fest-line));
     background-size: 1px 100%;
     background-position: calc(75% - 0.5px) 0;
@@ -460,6 +434,30 @@
 .vshanuy-chekafest__lineup li:not(:last-child)::after {
   content: "\00a0· " / "";
   color: var(--graphite);
+}
+
+.vshanuy-chekafest__lineup--compact {
+  margin-top: 32px;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-display, "Piazzolla", Georgia, serif);
+  font-size: clamp(18px, 16px + 0.5vw, 24px);
+  font-weight: 300;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.vshanuy-chekafest__lineup--compact li {
+  display: inline;
+}
+
+.vshanuy-chekafest__lineup--compact li:not(:last-child)::after {
+  content: "\00a0· " / "";
+  color: var(--graphite);
+}
+
+.vshanuy-chekafest__block--music .vshanuy-chekafest__row--lead {
+  padding-bottom: 0;
 }
 
 .vshanuy-chekafest__lineup-tail {
