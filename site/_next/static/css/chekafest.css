@@ -113,8 +113,11 @@
 /* Фото 1 — на mobile на всю ширину, на desktop у К2–К3. Лінії починаються від його нижнього краю. */
 
 .vshanuy-chekafest__band {
-  margin-top: 64px;
-  padding-bottom: var(--fest-air);
+  --band-gap: 32px;
+  --band-air: 64px;
+
+  margin-top: var(--band-gap);
+  padding-bottom: var(--band-air);
 }
 
 .vshanuy-chekafest__band img {
@@ -129,13 +132,14 @@
 
 .vshanuy-chekafest__band::after {
   background-image: linear-gradient(var(--fest-line), var(--fest-line));
-  background-size: 1px var(--fest-air);
+  background-size: 1px var(--band-air);
   background-position: calc(50% - 0.5px) 100%;
 }
 
 @media (min-width: 1024px) {
   .vshanuy-chekafest__band {
-    margin-top: 96px;
+    --band-gap: 48px;
+    --band-air: 96px;
   }
 
   .vshanuy-chekafest__band img {
@@ -149,7 +153,7 @@
       linear-gradient(var(--fest-line), var(--fest-line)),
       linear-gradient(var(--fest-line), var(--fest-line)),
       linear-gradient(var(--fest-line), var(--fest-line));
-    background-size: 1px 100%, 1px var(--fest-air), 1px 100%;
+    background-size: 1px 100%, 1px var(--band-air), 1px 100%;
     background-position:
       calc(25% - 0.5px) 100%,
       calc(50% - 0.5px) 100%,
@@ -162,7 +166,7 @@
     position: absolute;
     z-index: 0;
     top: calc(-1 * var(--space-section-top));
-    bottom: -96px;
+    bottom: -48px;
     left: 0;
     right: 0;
     pointer-events: none;
@@ -263,11 +267,7 @@
   }
 }
 
-/* 01 — Про Ірину */
-
-.vshanuy-chekafest__section--about .vshanuy-chekafest__photo {
-  margin-top: 24px;
-}
+/* Про Ірину */
 
 .vshanuy-chekafest__accent {
   font-weight: 500;
@@ -280,12 +280,6 @@
 
   .vshanuy-chekafest__section--about .vshanuy-chekafest__row > :first-child {
     margin-bottom: 16px;
-  }
-}
-
-@media (min-width: 1024px) {
-  .vshanuy-chekafest__section--about .vshanuy-chekafest__photo {
-    margin-top: 32px;
   }
 }
 
