@@ -1,6 +1,6 @@
 /* ЧекаFest — афіша фестивалю всередині архіву.
    Silence map (desktop ≥1024, колонки К1–К4 між рейками 8px):
-   - інтро без внутрішніх ліній; крайні рейки — main::before/after.
+   - перший екран: 25/75 від хедера крізь лого, лід і фото (К2–К3); крайні рейки — main::before/after.
    - фото 1 у К2–К3: від його нижнього краю 25/50/75 ідуть крізь повітря до верхньої H «Про Ірину».
    - 01: 25/50/75 + повітря до H «02».
    - 02: 25/50 (75 перетинає суму); H між роками; під 2026 — повітря.
@@ -149,11 +149,26 @@
       linear-gradient(var(--fest-line), var(--fest-line)),
       linear-gradient(var(--fest-line), var(--fest-line)),
       linear-gradient(var(--fest-line), var(--fest-line));
-    background-size: 1px var(--fest-air), 1px var(--fest-air), 1px var(--fest-air);
+    background-size: 1px 100%, 1px var(--fest-air), 1px 100%;
     background-position:
       calc(25% - 0.5px) 100%,
       calc(50% - 0.5px) 100%,
       calc(75% - 0.5px) 100%;
+  }
+
+  /* Перший екран: 25% і 75% від хедера до фото — межі колонок 2–3, в яких стоять лого й лід. */
+  .vshanuy-chekafest__intro::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    top: calc(-1 * var(--space-section-top));
+    bottom: -96px;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--fest-line), var(--fest-line)) calc(25% - 0.5px) 0 / 1px 100% no-repeat,
+      linear-gradient(var(--fest-line), var(--fest-line)) calc(75% - 0.5px) 0 / 1px 100% no-repeat;
   }
 }
 
