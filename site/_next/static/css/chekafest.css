@@ -405,7 +405,12 @@
   margin-bottom: 24px;
 }
 
-.vshanuy-chekafest__cell--wide .vshanuy-chekafest__label + .vshanuy-chekafest__block-title {
+.vshanuy-chekafest__sublabel {
+  margin-bottom: 16px;
+  color: var(--ink);
+}
+
+.vshanuy-chekafest__block-title + .vshanuy-chekafest__sublabel {
   margin-top: 32px;
 }
 
