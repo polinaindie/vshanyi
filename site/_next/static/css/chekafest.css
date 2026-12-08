@@ -537,3 +537,13 @@
     left: 16px;
   }
 }
+
+.vshanuy-chekafest__photo--vatra img {
+  object-position: 82% 50%;
+}
+
+@media (min-width: 1024px) {
+  .vshanuy-chekafest__photo--vatra img {
+    object-position: 50% 62%;
+  }
+}
