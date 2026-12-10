@@ -370,6 +370,30 @@ section[data-block-type="blockHeadline"]:has(.about-vshanuy)
   margin-top: 40px;
 }
 
+/* < 1024: між фото героя і портретом — мітка й заголовок; далі портрет, текст, CTA */
+@media (max-width: 1023px) {
+  .about-vshanuy__content {
+    display: contents;
+  }
+
+  .about-vshanuy__content > span.block {
+    grid-column: 1 / -1;
+    padding-inline: 4px;
+  }
+
+  .about-vshanuy__portrait {
+    order: 1;
+  }
+
+  .about-vshanuy__content > span.block:has(.about-vshanuy__text) {
+    order: 2;
+  }
+
+  .about-vshanuy__copy {
+    margin-top: 0;
+  }
+}
+
 .bg-base-white {
   background-color: var(--paper);
 }
