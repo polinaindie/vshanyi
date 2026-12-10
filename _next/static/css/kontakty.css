@@ -567,3 +567,27 @@ a.vshanuy-section-label__trail:focus-visible {
     left: calc(75% - 0.5px);
   }
 }
+
+.vshanuy-policy__body > .vshanuy-policy__consent {
+  display: none;
+}
+
+.vshanuy-consent-ready .vshanuy-policy__body > .vshanuy-policy__consent {
+  display: block;
+}
+
+.vshanuy-policy__consent button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.vshanuy-policy__consent button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
