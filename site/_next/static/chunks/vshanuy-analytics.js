@@ -4,7 +4,7 @@
   (прев'ю й localhost показують банер, але gtag не вантажать).
 */
 (() => {
-  const GA_ID = "G-TF74JJECC3";
+  const GA_ID = "G-WFJW1J3PN0";
   const LIVE_HOST = "vshanui.org";
   const STORAGE_KEY = "vshanuy-analytics-consent";
   const CONSENT_DAYS = 180;
