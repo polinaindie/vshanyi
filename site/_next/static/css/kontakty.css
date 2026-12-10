@@ -456,3 +456,114 @@ a.vshanuy-section-label__trail:focus-visible {
     transition: none;
   }
 }
+
+/*
+  Політика конфіденційності — реєстр розділів: мітка | текст.
+  H — верх кожного розділу (стик між ними); під останнім немає.
+  Desktop: мітка кол. 1, текст кол. 2–3 → V 25% і 75% від першої H крізь тишу main до футера; mid V ріже текст — її немає.
+*/
+.vshanuy-policy {
+  position: relative;
+}
+
+.vshanuy-policy__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px 8px 48px;
+  border-top: 1px solid var(--vshanuy-page-grid-line);
+}
+
+.vshanuy-policy__item:last-child {
+  padding-bottom: 0;
+}
+
+.vshanuy-policy__label {
+  margin: 0;
+  color: var(--ink);
+}
+
+.vshanuy-policy__body {
+  color: var(--text);
+}
+
+.vshanuy-policy__body > * {
+  margin: 0;
+}
+
+.vshanuy-policy__body > * + * {
+  margin-top: 16px;
+}
+
+.vshanuy-policy__body ul {
+  padding: 0;
+  list-style: none;
+}
+
+.vshanuy-policy__body li {
+  position: relative;
+  padding-left: 24px;
+}
+
+.vshanuy-policy__body li + li {
+  margin-top: 8px;
+}
+
+.vshanuy-policy__body li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+}
+
+.vshanuy-policy__body a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.vshanuy-policy__body a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+@media (min-width: 1024px) {
+  .vshanuy-policy__item {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    padding: 16px 0 64px;
+  }
+
+  .vshanuy-policy__item:last-child {
+    padding-bottom: 0;
+  }
+
+  .vshanuy-policy__label {
+    grid-column: 1;
+    padding-inline: 16px;
+  }
+
+  .vshanuy-policy__body {
+    grid-column: 2 / 4;
+    max-width: 64ch;
+    padding-inline: 16px;
+  }
+
+  .vshanuy-policy::before,
+  .vshanuy-policy::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: calc(-1 * var(--space-silence));
+    width: 1px;
+    background: var(--vshanuy-page-grid-line);
+    pointer-events: none;
+  }
+
+  .vshanuy-policy::before {
+    left: calc(25% - 0.5px);
+  }
+
+  .vshanuy-policy::after {
+    left: calc(75% - 0.5px);
+  }
+}
