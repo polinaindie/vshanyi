@@ -416,6 +416,39 @@ a.vshanuy-section-label__trail:focus-visible {
   outline-offset: 2px;
 }
 
+.vshanuy-contact__note,
+.vshanuy-contact__status {
+  margin: 16px 0 0;
+  font-family: var(--font-text);
+  font-size: var(--vshanuy-note-size, 14px);
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.vshanuy-contact__status:empty {
+  display: none;
+}
+
+.vshanuy-contact__status {
+  color: var(--ink);
+}
+
+.vshanuy-contact__note a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.vshanuy-contact__note a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.vshanuy-contact__submit:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
 /* Submit visuals — block-button.css */
 
 @media (prefers-reduced-motion: reduce) {
