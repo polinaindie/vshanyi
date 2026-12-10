@@ -108,7 +108,7 @@
 
   const normalizeCard = (card) => {
     card.className =
-      "vshanuy-articles__card flex flex-col gap-y-24 p-8 lg:p-24 border border-base-stone-20 lg:border-none h-full";
+      "vshanuy-articles__card flex flex-col gap-y-24 p-8 lg:p-24 h-full";
     card.querySelectorAll("p, h3").forEach((el) => {
       el.classList.remove(
         "text-base-brown",
@@ -133,6 +133,83 @@
       out.push(normalizeCard(a.cloneNode(true)));
     });
     return out;
+  };
+
+  /* < 1024: картки — слайдер зі своїм фото; ‹ › і лічильник під ним. */
+  const addCardPhotos = (cards) => {
+    cards.forEach((card) => {
+      if (card.querySelector(".vshanuy-articles__card-photo")) return;
+      const href = card.getAttribute("href") || "";
+      const match = articlePhotos.find((p) => href.includes(p.hrefPart));
+      if (!match) return;
+      const figure = document.createElement("span");
+      figure.className = "vshanuy-articles__card-photo";
+      const img = document.createElement("img");
+      img.src = mediaUrl(match.file);
+      img.alt = "";
+      img.loading = "lazy";
+      img.decoding = "async";
+      figure.append(img);
+      card.prepend(figure);
+    });
+  };
+
+  const arrow = (dir) =>
+    dir === "prev"
+      ? '<svg viewBox="0 0 8 8" aria-hidden="true" focusable="false"><path d="M5.5 1 2.5 4l3 3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>'
+      : '<svg viewBox="0 0 8 8" aria-hidden="true" focusable="false"><path d="m2.5 1 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>';
+
+  const setupSlider = (stack) => {
+    const cards = [...stack.children];
+    if (cards.length < 2 || stack.nextElementSibling?.classList.contains("vshanuy-articles__nav")) return;
+
+    const nav = document.createElement("div");
+    nav.className = "vshanuy-articles__nav";
+    nav.innerHTML = `
+      <button type="button" class="vshanuy-articles__arrow" data-articles-prev aria-label="Попередня публікація">${arrow("prev")}</button>
+      <span class="vshanuy-articles__count" aria-live="polite"></span>
+      <button type="button" class="vshanuy-articles__arrow" data-articles-next aria-label="Наступна публікація">${arrow("next")}</button>`;
+    stack.after(nav);
+
+    const prev = nav.querySelector("[data-articles-prev]");
+    const next = nav.querySelector("[data-articles-next]");
+    const count = nav.querySelector(".vshanuy-articles__count");
+    let index = 0;
+    let frame = 0;
+
+    const visible = () =>
+      Math.max(1, Math.round(stack.clientWidth / (cards[0].offsetWidth || 1)));
+    const lastIndex = () => Math.max(0, cards.length - visible());
+
+    const render = () => {
+      const shown = visible();
+      const first = index + 1;
+      const last = Math.min(cards.length, index + shown);
+      count.textContent = `${shown > 1 ? `${first}–${last}` : first} / ${cards.length}`;
+      prev.disabled = index === 0;
+      next.disabled = index >= lastIndex();
+    };
+
+    const goTo = (i) => {
+      index = Math.max(0, Math.min(lastIndex(), i));
+      const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      stack.scrollTo({ left: cards[index].offsetLeft - stack.offsetLeft, behavior: smooth ? "smooth" : "auto" });
+      render();
+    };
+
+    stack.addEventListener("scroll", () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const width = cards[0].offsetWidth || 1;
+        index = Math.max(0, Math.min(lastIndex(), Math.round(stack.scrollLeft / width)));
+        render();
+      });
+    }, { passive: true });
+
+    window.addEventListener("resize", render, { passive: true });
+    prev.addEventListener("click", () => goTo(index - 1));
+    next.addEventListener("click", () => goTo(index + 1));
+    render();
   };
 
   const layoutSection = (section) => {
@@ -188,6 +265,8 @@
     cta.setAttribute("data-vshanuy-no-nav", "");
 
     listCol.replaceChildren(stack);
+    addCardPhotos(cards);
+    setupSlider(stack);
     /* CTA — окремий рядок сітки, щоб фото = висота лише карток */
     cta.classList.add("vshanuy-articles__all--grid");
     grid.prepend(intro);
