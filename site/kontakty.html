@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="_next/static/css/type-roles.css?v=20261103vars"/>
   <link rel="stylesheet" href="_next/static/css/space-roles.css?v=20261103vars"/>
   <link rel="stylesheet" href="_next/static/css/block-button.css?v=20261106arrow"/>
-  <link rel="stylesheet" href="_next/static/css/kontakty.css?v=20261117row4b"/>
+  <link rel="stylesheet" href="_next/static/css/kontakty.css?v=20261210form"/>
 </head>
 <body class="vshanuy-contacts-page">
   <header class="sticky"></header>
@@ -87,7 +87,11 @@
             </p>
             <h2 id="contact-form-title" class="vshanuy-visually-hidden">Форма звернення</h2>
           </header>
-          <form class="vshanuy-contact__form" action="#" method="post">
+          <form class="vshanuy-contact__form" action="https://api.web3forms.com/submit" method="post">
+            <input type="hidden" name="access_key" value="WEB3FORMS_ACCESS_KEY"/>
+            <input type="hidden" name="subject" value="Нове звернення з сайту «Вшануй»"/>
+            <input type="hidden" name="from_name" value="Сайт «Вшануй»"/>
+            <input type="checkbox" name="botcheck" class="vshanuy-visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true"/>
             <fieldset class="vshanuy-contact__topic vshanuy-contact__full">
               <legend>Тема</legend>
               <div class="vshanuy-contact__topic-options">
@@ -111,20 +115,22 @@
             </fieldset>
             <label class="vshanuy-contact__field">
               Імʼя
-              <input name="name" type="text" autocomplete="name"/>
+              <input name="name" type="text" autocomplete="name" required/>
             </label>
             <label class="vshanuy-contact__field">
               Email
-              <input name="email" type="email" autocomplete="email"/>
+              <input name="email" type="email" autocomplete="email" required/>
             </label>
             <label class="vshanuy-contact__field vshanuy-contact__full">
               Повідомлення
-              <textarea name="message" rows="5"></textarea>
+              <textarea name="message" rows="5" required></textarea>
             </label>
             <div class="vshanuy-contact__full">
               <button class="vshanuy-block-button vshanuy-block-button--primary vshanuy-contact__submit" type="submit">
                 <span class="vshanuy-block-button__label">Надіслати</span><span class="vshanuy-block-button__mark" aria-hidden="true"></span>
               </button>
+              <p class="vshanuy-contact__note">Надсилаючи форму, ви погоджуєтеся з <a href="polityka-konfidentsiynosti.html">політикою конфіденційності</a>.</p>
+              <p class="vshanuy-contact__status" role="status" aria-live="polite"></p>
             </div>
           </form>
         </section>
@@ -135,8 +141,32 @@
   <footer></footer>
 
   <script>
-    document.querySelector(".vshanuy-contact__form")?.addEventListener("submit", (event) => {
+    document.querySelector(".vshanuy-contact__form")?.addEventListener("submit", async (event) => {
       event.preventDefault();
+      const form = event.currentTarget;
+      const status = form.querySelector(".vshanuy-contact__status");
+      const button = form.querySelector('button[type="submit"]');
+      const data = new FormData(form);
+      const topic = form.querySelector('input[name="topic"]:checked');
+      if (topic) data.set("topic", topic.closest("label").textContent.trim());
+
+      button.disabled = true;
+      status.textContent = "Надсилаємо…";
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: data,
+        });
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error(result.message);
+        form.reset();
+        status.textContent = "Дякуємо! Ми отримали ваше звернення й відповімо на email.";
+      } catch {
+        status.textContent = "Не вдалося надіслати. Спробуйте ще раз або напишіть на momentofhonorukraine@gmail.com.";
+      } finally {
+        button.disabled = false;
+      }
     });
 
     (() => {
