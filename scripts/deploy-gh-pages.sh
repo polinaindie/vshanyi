@@ -16,6 +16,7 @@ rsync -a --delete \
   --exclude '.DS_Store' \
   "$ROOT/site/" "$WORKTREE/"
 
+"$ROOT/scripts/preview-noindex.sh" "$WORKTREE"
 touch "$WORKTREE/.nojekyll"
 
 git -C "$WORKTREE" add -A
